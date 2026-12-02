@@ -29,7 +29,7 @@ import {
   CompassRose,
   InvitationBotanicalFrame,
   InkMarineDivider,
-  UserStarfishIcon,
+  Starfish,
 } from './MarineFauna';
 
 export type NotebookTabId = 'cronograma' | 'ubicacion' | 'menu' | 'recuerdos';
@@ -568,7 +568,7 @@ export function WeddingNotebook({
 
                   {/* Right Deep Prussian Ocean Heartfelt Gift Panel */}
                   <div className="lg:col-span-5 rounded-2xl bg-[#0b2742] text-white p-6 flex flex-col justify-center text-center space-y-3.5">
-                    <UserStarfishIcon className="w-11 h-11 mx-auto text-[#f2cfa8]" />
+                    <Starfish className="w-12 h-12 mx-auto text-[#f2cfa8]" />
                     <h3 className="font-script text-3xl sm:text-4xl font-bold text-white">
                       {WEDDING_INFO.giftsHeartfelt.title}
                     </h3>
