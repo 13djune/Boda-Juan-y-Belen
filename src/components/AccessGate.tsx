@@ -1,8 +1,15 @@
 import { useState } from 'react';
 import confetti from 'canvas-confetti';
-import { KeyRound, Sparkles, HeartHandshake, Compass, AlertCircle, Heart } from 'lucide-react';
+import { KeyRound, AlertCircle } from 'lucide-react';
 import { WEDDING_INFO } from '../data/weddingData';
 import { AccessType } from '../types/wedding';
+import {
+  InvitationBotanicalFrame,
+  InkMarineDivider,
+  SchoolOfFish,
+  UserStarfishIcon,
+  UserBubblesIcon,
+} from './MarineFauna';
 
 interface AccessGateProps {
   onUnlock: (type: AccessType, codeUsed: string) => void;
@@ -13,10 +20,24 @@ export function AccessGate({ onUnlock }: AccessGateProps) {
   const [errorMsg, setErrorMsg] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
+  const triggerConfetti = () => {
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return;
+
+    confetti({
+      particleCount: 65,
+      spread: 70,
+      origin: { y: 0.6 },
+      colors: ['#93c5fd', '#b7d9be', '#f2b88c', '#0c2944'],
+    });
+  };
+
   const validateCode = (rawCode: string) => {
     const cleaned = rawCode.trim().toUpperCase();
     if (!cleaned) {
-      setErrorMsg('Por favor, escribe el código que te enviamos.');
+      setErrorMsg('Escribe el código de tu invitación para poder entrar.');
       return;
     }
 
@@ -26,30 +47,23 @@ export function AccessGate({ onUnlock }: AccessGateProps) {
     if (cleaned === WEDDING_INFO.codes.family || cleaned === 'FAMILIA') {
       triggerConfetti();
       setTimeout(() => {
-        onUnlock('family', cleaned);
+        onUnlock('family', WEDDING_INFO.codes.family);
         setIsSubmitting(false);
-      }, 450);
+      }, 300);
     } else if (cleaned === WEDDING_INFO.codes.friends || cleaned === 'AMIGOS') {
       triggerConfetti();
       setTimeout(() => {
-        onUnlock('friends', cleaned);
-        setIsSubmitting(false);
-      }, 450);
-    } else {
-      setTimeout(() => {
-        setErrorMsg('El código no es correcto. Revisa el mensaje de tu invitación.');
+        onUnlock('friends', WEDDING_INFO.codes.friends);
         setIsSubmitting(false);
       }, 300);
+    } else {
+      setTimeout(() => {
+        setErrorMsg(
+          'Ese código no coincide con ninguno de los códigos de la boda. Prueba con FAMILIA27 o AMIGOS27.'
+        );
+        setIsSubmitting(false);
+      }, 200);
     }
-  };
-
-  const triggerConfetti = () => {
-    confetti({
-      particleCount: 75,
-      spread: 75,
-      origin: { y: 0.6 },
-      colors: ['#ea580c', '#38bdf8', '#fbbf24', '#f43f5e', '#2dd4bf'],
-    });
   };
 
   const handleFormSubmit = (e: React.FormEvent) => {
@@ -57,152 +71,162 @@ export function AccessGate({ onUnlock }: AccessGateProps) {
     validateCode(inputCode);
   };
 
-  const handleQuickDemo = (code: string) => {
+  const handleQuickAccess = (code: string) => {
     setInputCode(code);
     validateCode(code);
   };
 
   return (
-    <div
-      role="region"
-      aria-label="Pantalla de acceso con código de invitación"
-      className="min-h-screen bg-gradient-to-b from-[#5eead4] via-[#22d3ee] via-30% via-[#0284c7] via-70% to-[#082f49] flex flex-col items-center justify-center p-3 sm:p-5 relative overflow-hidden"
+    <main
+      aria-label="Acceso a la invitación de boda de Belén y Juan"
+      className="surface-light relative min-h-screen ocean-gate-bg flex flex-col items-center justify-center px-4 py-8 sm:p-6 overflow-hidden"
     >
-      {/* Decorative sun & sea caustics */}
-      <div
-        aria-hidden="true"
-        className="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-amber-300/40 blur-3xl pointer-events-none"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-teal-300/30 blur-3xl pointer-events-none"
-      />
-
-      <div className="w-full max-w-sm sm:max-w-md bg-white/95 sm:bg-white/90 backdrop-blur-xl border-2 border-teal-300/80 rounded-3xl p-5 sm:p-7 shadow-2xl shadow-teal-950/30 relative z-10 space-y-4 text-slate-900">
-        {/* Header cute badge */}
-        <div className="text-center space-y-2">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-50 border border-teal-400/50 text-xs tracking-wider uppercase font-black text-teal-950 shadow-xs">
-            <Sparkles className="w-3.5 h-3.5 text-orange-600" aria-hidden="true" />
-            <span>Faro de Mazarrón • 2027</span>
-          </div>
-
-          <div
-            role="heading"
-            aria-level={1}
-            className="text-3xl sm:text-4xl font-serif font-black tracking-tight text-[#022842] drop-shadow-xs"
-          >
-            Juan <span className="text-orange-500 font-serif italic">&</span> Belén
-          </div>
-
-          <div className="flex items-center justify-center gap-1.5 text-xs sm:text-sm text-teal-950 font-bold">
-            <Heart className="w-3.5 h-3.5 text-orange-500 fill-orange-500 shrink-0 animate-pulse" aria-hidden="true" />
-            <span>¡Nos casamos y queremos celebrarlo contigo!</span>
-          </div>
+      {/* Subtle watercolor paper grain & marine silhouettes strictly behind the invitation sheet */}
+      <div aria-hidden="true" className="ocean-grain-light absolute inset-0 z-0" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden select-none z-0">
+        <div className="absolute top-[7%] left-[4%] text-[#0c2944] opacity-12 sea-cruise">
+          <SchoolOfFish className="w-28 h-28 sm:w-44 sm:h-44" />
         </div>
-
-        {/* Access Form */}
-        <form onSubmit={handleFormSubmit} className="space-y-3.5 pt-1">
-          <div className="space-y-1.5">
-            <label
-              htmlFor="accessCodeInput"
-              className="block text-xs uppercase tracking-wider font-black text-teal-950 text-center"
-            >
-              Introduce tu Código de Invitación
-            </label>
-            <div className="relative">
-              <div
-                aria-hidden="true"
-                className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-teal-700"
-              >
-                <KeyRound className="w-4 h-4" />
-              </div>
-              <input
-                id="accessCodeInput"
-                type="text"
-                value={inputCode}
-                onChange={(e) => {
-                  setInputCode(e.target.value.toUpperCase());
-                  if (errorMsg) setErrorMsg('');
-                }}
-                placeholder="FAMILIA27 o AMIGOS27"
-                className="w-full pl-10 pr-4 py-3 sm:py-3.5 rounded-2xl bg-teal-50/90 border-2 border-teal-400 text-[#022842] placeholder:text-teal-800/60 font-black tracking-widest text-center focus:bg-white focus:outline-none focus:ring-2 focus:ring-orange-500 shadow-inner text-base sm:text-lg"
-                autoComplete="off"
-                autoCapitalize="characters"
-                required
-                aria-invalid={!!errorMsg}
-                aria-describedby={errorMsg ? 'code-error' : undefined}
-              />
-            </div>
-
-            {errorMsg && (
-              <div
-                id="code-error"
-                role="alert"
-                aria-live="assertive"
-                className="flex items-center gap-2 p-2.5 text-xs bg-rose-600 border border-rose-300 rounded-xl text-white font-bold"
-              >
-                <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span>{errorMsg}</span>
-              </div>
-            )}
-          </div>
-
-          <button
-            type="submit"
-            disabled={isSubmitting}
-            className="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-orange-500 via-amber-500 to-rose-500 hover:from-orange-400 hover:via-amber-400 hover:to-rose-400 text-slate-950 font-black text-sm sm:text-base shadow-xl shadow-orange-500/30 active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer hover:-translate-y-0.5"
-          >
-            {isSubmitting ? (
-              <div className="flex items-center gap-2">
-                <span className="w-4 h-4 border-2 border-slate-950 border-t-transparent rounded-full animate-spin" />
-                <span>Accediendo a la invitación...</span>
-              </div>
-            ) : (
-              <>
-                <Sparkles className="w-4 h-4 text-slate-950" aria-hidden="true" />
-                <span>Entrar a la Invitación</span>
-              </>
-            )}
-          </button>
-        </form>
-
-        {/* Quick Demo Switcher - Clearly explaining both codes */}
-        <div className="pt-3 border-t border-teal-200 space-y-2">
-          <div className="text-xs text-center text-teal-950 font-black flex items-center justify-center gap-1.5">
-            <KeyRound className="w-3.5 h-3.5 text-orange-600" aria-hidden="true" />
-            <span>Códigos de acceso disponibles:</span>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <button
-              type="button"
-              onClick={() => handleQuickDemo(WEDDING_INFO.codes.family)}
-              className="p-2.5 text-xs font-bold rounded-2xl bg-amber-100/90 hover:bg-amber-200 text-amber-950 border-2 border-amber-400/80 transition-all text-center flex flex-col items-center justify-center cursor-pointer shadow-sm active:scale-95"
-            >
-              <span className="font-mono font-black tracking-wider text-base text-amber-950">{WEDDING_INFO.codes.family}</span>
-              <span className="text-[10px] text-amber-900 font-bold mt-0.5">Familia (Cena Viernes 16 + Boda Sábado 17)</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => handleQuickDemo(WEDDING_INFO.codes.friends)}
-              className="p-2.5 text-xs font-bold rounded-2xl bg-teal-100/90 hover:bg-teal-200 text-teal-950 border-2 border-teal-400/80 transition-all text-center flex flex-col items-center justify-center cursor-pointer shadow-sm active:scale-95"
-            >
-              <span className="font-mono font-black tracking-wider text-base text-teal-950">{WEDDING_INFO.codes.friends}</span>
-              <span className="text-[10px] text-teal-900 font-bold mt-0.5">Amigos (Boda Sábado 17 a las 20:30)</span>
-            </button>
-          </div>
-          <p className="text-[11px] text-center text-teal-900 font-medium leading-tight">
-            Pulsa en cualquiera de las dos tarjetas o escríbelo en el recuadro superior.
-          </p>
+        <div className="absolute top-[10%] right-[6%] text-[#0c2944] opacity-12 sea-drift-slow">
+          <UserBubblesIcon className="w-10 h-10 sm:w-14 sm:h-14" />
         </div>
-
-        {/* Date line */}
-        <div className="text-center pt-1 border-t border-teal-200">
-          <span className="text-xs text-orange-600 font-bold inline-flex items-center gap-1.5">
-            <HeartHandshake className="w-3.5 h-3.5 text-orange-600" aria-hidden="true" />
-            <strong>Sábado 17 de Julio • 20:30 h</strong> • Faro de Mazarrón
-          </span>
+        <div className="absolute bottom-[6%] right-[5%] text-[#e8b892] opacity-30 sea-drift-slow">
+          <UserStarfishIcon className="w-14 h-14 sm:w-20 sm:h-20 rotate-12" />
         </div>
       </div>
-    </div>
+
+      {/* Watercolor Cotton-Paper Wedding Invitation Card */}
+      <div className="relative z-10 w-full max-w-md bg-white rounded-3xl p-2.5 sm:p-3 shadow-2xl border border-[#0c2944]/20 text-[#0c2944]">
+        <div className="relative watercolor-sheet-wash rounded-2xl border border-[#0c2944]/15 px-7 py-9 sm:px-10 sm:py-10 overflow-hidden">
+          {/* Continuous gap-free ink & sage seagrass garland around all four edges */}
+          <InvitationBotanicalFrame edges="all" />
+
+          <div className="relative z-10 space-y-5">
+            <header className="text-center space-y-3 pt-2">
+              {/* Authentic Watercolor Illustration of the Faro de Mazarrón */}
+              <div className="mx-auto max-w-[300px] rounded-xl overflow-hidden bg-white p-1.5 shadow-sm border border-[#0c2944]/15">
+                <img
+                  src="/assets/aistudio/IMG_1468_df7bd500.png"
+                  alt="Ilustración en acuarela del Faro de Mazarrón al atardecer junto al mar"
+                  className="w-full h-auto rounded-lg block"
+                />
+              </div>
+
+              <div className="space-y-1">
+                <p className="font-script text-3xl sm:text-4xl font-bold text-[#154269] leading-tight">
+                  Nos casamos
+                </p>
+                <h1 className="font-script text-5xl sm:text-6xl font-bold text-[#0c2944] leading-none">
+                  Belén y Juan
+                </h1>
+                <InkMarineDivider className="w-44 h-7 mx-auto pt-1" variant="light" />
+              </div>
+
+              <p className="font-serif text-base sm:text-lg text-[#0c2944] font-semibold leading-snug">
+                El evento se celebrará en el <strong className="font-bold">Faro de Mazarrón</strong> el{' '}
+                <strong className="font-bold">17 de julio de 2027</strong> a las{' '}
+                <strong className="font-bold">20:30</strong>.
+              </p>
+            </header>
+
+            <form onSubmit={handleFormSubmit} className="space-y-4" noValidate>
+              <div className="space-y-2">
+                <label
+                  htmlFor="accessCodeInput"
+                  className="block text-sm font-bold text-[#0c2944]"
+                >
+                  Código de tu invitación (obligatorio)
+                </label>
+                <div className="relative">
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-[#0c2944]"
+                  >
+                    <KeyRound className="w-5 h-5" />
+                  </div>
+                  <input
+                    id="accessCodeInput"
+                    type="text"
+                    value={inputCode}
+                    onChange={(e) => {
+                      setInputCode(e.target.value.toUpperCase());
+                      if (errorMsg) setErrorMsg('');
+                    }}
+                    placeholder="FAMILIA27 o AMIGOS27"
+                    className="w-full min-h-[48px] pl-12 pr-4 py-3 rounded-xl bg-white border-2 border-[#0c2944] text-[#0c2944] placeholder:text-[#475569] font-bold tracking-wider text-base uppercase"
+                    autoComplete="off"
+                    autoCapitalize="characters"
+                    required
+                    aria-invalid={Boolean(errorMsg)}
+                    aria-describedby={errorMsg ? 'code-error' : 'code-help'}
+                  />
+                </div>
+
+                <p id="code-help" className="text-sm text-[#103454] font-medium">
+                  Escribe el código de tu sobre o pulsa directamente tu acceso más abajo.
+                </p>
+
+                {errorMsg && (
+                  <div
+                    id="code-error"
+                    role="alert"
+                    aria-live="assertive"
+                    className="flex items-start gap-2.5 p-3.5 text-sm bg-[#7f1d1d] rounded-xl text-white font-semibold"
+                  >
+                    <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" />
+                    <span>{errorMsg}</span>
+                  </div>
+                )}
+              </div>
+
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="w-full min-h-[48px] py-3.5 px-6 rounded-xl bg-[#0c2944] hover:bg-[#154269] text-white font-bold text-base transition-colors cursor-pointer disabled:opacity-60 shadow-sm"
+              >
+                {isSubmitting ? 'Abriendo la invitación...' : 'Abrir nuestra invitación'}
+              </button>
+            </form>
+
+            <section
+              aria-labelledby="codigos-heading"
+              className="pt-4 border-t border-[#0c2944]/20 space-y-3"
+            >
+              <h2 id="codigos-heading" className="text-sm font-bold text-[#0c2944] text-center">
+                Accesos directos según tu invitación
+              </h2>
+
+              <div className="grid grid-cols-1 gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => handleQuickAccess(WEDDING_INFO.codes.family)}
+                  className="w-full min-h-[52px] px-4 py-3 rounded-xl bg-white hover:bg-[#eaf4fc] text-[#0c2944] border-2 border-[#0c2944] transition-colors text-left cursor-pointer"
+                >
+                  <span className="block font-bold text-base tracking-wide">
+                    {WEDDING_INFO.codes.family}
+                  </span>
+                  <span className="block text-sm text-[#103454] font-medium">
+                    Familia: cena del viernes 16 y boda del sábado 17
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => handleQuickAccess(WEDDING_INFO.codes.friends)}
+                  className="w-full min-h-[52px] px-4 py-3 rounded-xl bg-white hover:bg-[#eaf4fc] text-[#0c2944] border-2 border-[#0c2944] transition-colors text-left cursor-pointer"
+                >
+                  <span className="block font-bold text-base tracking-wide">
+                    {WEDDING_INFO.codes.friends}
+                  </span>
+                  <span className="block text-sm text-[#103454] font-medium">
+                    Amigos: invitación para la boda del sábado 17 a las 20:30
+                  </span>
+                </button>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
   );
 }

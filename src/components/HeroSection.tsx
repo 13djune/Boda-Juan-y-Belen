@@ -1,9 +1,9 @@
 import { useState, useEffect } from 'react';
-import { Calendar, MapPin, Heart, ArrowDown, Download, CheckCircle, Sun, Sparkles, Utensils } from 'lucide-react';
+import { Calendar, Clock, MapPin } from 'lucide-react';
 import { WEDDING_INFO, WEDDING_DATE } from '../data/weddingData';
 import { downloadIcsFile } from '../utils/calendar';
 import { AccessType } from '../types/wedding';
-import { WaveDivider } from './WaveDivider';
+import { InkMarineDivider, InvitationBotanicalFrame } from './MarineFauna';
 
 interface HeroSectionProps {
   accessType: AccessType;
@@ -44,179 +44,173 @@ export function HeroSection({ accessType, onNavigate }: HeroSectionProps) {
   };
 
   return (
-    <div
+    <section
       id="inicio"
-      role="region"
-      aria-label="Bienvenida de la boda de Juan y Belén"
-      className="relative flex flex-col items-center justify-center text-center px-4 pt-16 pb-12 bg-transparent text-slate-900 overflow-hidden"
+      aria-labelledby="hero-heading"
+      className="surface-light relative ocean-surface-bg text-[#0c2944] pt-5 sm:pt-9 pb-9 sm:pb-14 overflow-hidden"
     >
-      {/* Decorative Warm Mediterranean Sun Glow behind surface */}
-      <div
+      {/* Subtle watercolor paper grain + delicate sunlit surface caustics strictly behind content */}
+      <div aria-hidden="true" className="ocean-grain-light absolute inset-0 z-0" />
+      <svg
         aria-hidden="true"
-        className="absolute top-2 left-1/2 -translate-x-1/2 w-[34rem] h-[34rem] bg-amber-300/30 rounded-full blur-3xl pointer-events-none"
-      />
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 1200 320"
+        preserveAspectRatio="xMidYMax slice"
+        className="ocean-caustic-surface ocean-caustic-drift-a pointer-events-none select-none absolute inset-x-0 bottom-0 w-full h-56 opacity-25 text-white z-0"
+        fill="none"
+      >
+        <path
+          d="M-20 190 Q180 120 380 200 T780 180 T1220 210"
+          stroke="currentColor"
+          strokeWidth="2.4"
+          strokeLinecap="round"
+        />
+        <path
+          d="M40 250 Q260 190 480 260 T920 230 T1240 265"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          opacity="0.8"
+        />
+        <path
+          d="M120 140 C260 210 390 150 530 225 C670 160 820 230 980 175"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          opacity="0.7"
+        />
+      </svg>
 
-      {/* Main Content (expansive fluid layout on wider mobile & desktop) */}
-      <div className="relative z-10 w-full max-w-5xl mx-auto space-y-4 px-2 sm:px-4">
-        {/* Date & Venue Badge */}
-        <div className="flex items-center justify-center gap-2 flex-wrap">
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/90 border border-teal-400/60 fluid-badge font-bold text-teal-950 shadow-sm">
-            <Sparkles className="w-3.5 h-3.5 text-orange-600" aria-hidden="true" />
-            <span>Faro de Mazarrón • Murcia</span>
-          </div>
+      <div className="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
+          {/* Watercolor Faro de Mazarrón Print + Countdown (first on mobile for immediate warmth, right on desktop) */}
+          <div className="lg:col-span-6 lg:order-2 space-y-4">
+            <figure className="relative bg-white rounded-3xl p-2.5 sm:p-3.5 shadow-xl border border-[#0c2944]/15 max-w-xl mx-auto">
+              <div className="rounded-2xl overflow-hidden bg-white">
+                <img
+                  src="/assets/aistudio/IMG_1468_df7bd500.png"
+                  alt="Ilustración en acuarela del Faro de Mazarrón al atardecer frente al mar"
+                  className="w-full h-auto block"
+                />
+              </div>
+            </figure>
 
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-orange-500/20 border border-orange-400/70 fluid-badge font-bold uppercase tracking-wider text-orange-950 shadow-sm">
-            <Calendar className="w-3.5 h-3.5 text-orange-600" aria-hidden="true" />
-            <span><strong>{WEDDING_INFO.couple.dateFormatted}</strong></span>
-          </div>
-
-          {accessType === 'family' && (
-            <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-500/20 border border-amber-500/70 fluid-badge font-bold text-amber-950 shadow-sm">
-              <Utensils className="w-3.5 h-3.5 text-orange-600" aria-hidden="true" />
-              <span>Incluye Cena Familiar Viernes 16</span>
-            </div>
-          )}
-        </div>
-
-        {/* Couple Names - High Contrast & Dynamic Fluid clamp() */}
-        <div className="space-y-1">
-          <div
-            role="heading"
-            aria-level={1}
-            className="fluid-title-hero font-serif font-black tracking-tight text-[#022842] drop-shadow-sm"
-          >
-            Juan <span className="text-orange-500 font-serif italic inline-block">&</span> Belén
-          </div>
-          <div className="flex items-center justify-center gap-1.5 fluid-subtitle font-bold text-teal-950 tracking-wide">
-            <Sun className="w-4 h-4 text-orange-600 animate-spin" aria-hidden="true" style={{ animationDuration: '16s' }} />
-            <span>¡Nos casamos frente al mar!</span>
-          </div>
-        </div>
-
-        {/* Address badge - clear and legible */}
-        <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-white/90 border border-teal-400/50 fluid-badge text-teal-950 max-w-md mx-auto shadow-sm">
-          <MapPin className="w-4 h-4 text-orange-600 shrink-0" aria-hidden="true" />
-          <span>
-            <strong>{WEDDING_INFO.couple.venue}</strong>: {WEDDING_INFO.couple.address}
-          </span>
-        </div>
-
-        {/* Welcome Text with essential requirements */}
-        <div className="fluid-subtitle text-slate-900 font-normal leading-relaxed max-w-2xl mx-auto px-1 sm:px-2 space-y-3">
-          <p className="font-semibold text-slate-900 text-sm sm:text-base">
-            Compartir este momento con vosotros es lo que lo hace inolvidable. Celebraremos nuestro enlace el{' '}
-            <strong className="text-[#022842] underline decoration-orange-400 decoration-2">Sábado 17 de Julio a las 20:30 h</strong> en el <strong>Faro de Mazarrón</strong> frente a las aguas del Mediterráneo.
-          </p>
-
-          {/* Key guest notes banner - High contrast, legible and responsive */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1 text-xs text-left">
-            <div className="p-3 rounded-2xl bg-white/95 border-2 border-teal-400/70 text-slate-900 flex items-center gap-2.5 shadow-sm">
-              <span className="w-3 h-3 rounded-full bg-teal-500 shrink-0" />
-              <span className="leading-snug"><strong className="text-teal-950 font-black">Sin chaqueta ni corbata</strong>: Venid frescos, elegantes y cómodos.</span>
-            </div>
-            <div className="p-3 rounded-2xl bg-white/95 border-2 border-amber-400/80 text-slate-900 flex items-center gap-2.5 shadow-sm">
-              <span className="w-3 h-3 rounded-full bg-amber-500 shrink-0" />
-              <span className="leading-snug">Se recomienda ir con <strong className="text-amber-950 font-black">zapato cómodo</strong> para los miradores.</span>
-            </div>
-            <div className="p-3 rounded-2xl bg-white/95 border-2 border-orange-400/90 text-slate-900 flex items-center gap-2.5 shadow-sm">
-              <span className="w-3 h-3 rounded-full bg-orange-500 shrink-0 animate-ping" />
-              <span className="leading-snug">Si no queréis perderos cosas, <strong className="text-orange-950 font-black">¡sed puntuales! (20:30 h)</strong>.</span>
-            </div>
-          </div>
-        </div>
-
-        {/* Countdown Box */}
-        <div
-          role="region"
-          aria-label="Cuenta atrás para el gran día"
-          className="bg-white/95 backdrop-blur-md border-2 border-teal-300/90 rounded-3xl p-3.5 sm:p-4 shadow-xl w-full max-w-xs sm:max-w-sm mx-auto hover:border-orange-400 transition-all duration-300"
-        >
-          <div className="fluid-badge uppercase tracking-wider text-orange-600 mb-2 font-black flex items-center justify-center gap-1.5">
-            <Heart className="w-3.5 h-3.5 text-orange-600 fill-orange-600 animate-pulse" aria-hidden="true" />
-            <span>Cuenta atrás para el gran día</span>
-          </div>
-
-          <div className="grid grid-cols-4 gap-1.5 sm:gap-2 text-center">
-            <div className="bg-teal-50/90 rounded-2xl p-2 border border-teal-200/80 shadow-2xs">
-              <span className="block fluid-countdown-num font-black text-[#022842] font-mono">
-                {timeLeft.days}
-              </span>
-              <span className="text-[10px] text-teal-900 font-black uppercase tracking-wider">
-                Días
-              </span>
-            </div>
-
-            <div className="bg-teal-50/90 rounded-2xl p-2 border border-teal-200/80 shadow-2xs">
-              <span className="block fluid-countdown-num font-black text-[#022842] font-mono">
-                {String(timeLeft.hours).padStart(2, '0')}
-              </span>
-              <span className="text-[10px] text-teal-900 font-black uppercase tracking-wider">
-                Horas
-              </span>
-            </div>
-
-            <div className="bg-teal-50/90 rounded-2xl p-2 border border-teal-200/80 shadow-2xs">
-              <span className="block fluid-countdown-num font-black text-[#022842] font-mono">
-                {String(timeLeft.minutes).padStart(2, '0')}
-              </span>
-              <span className="text-[10px] text-teal-900 font-black uppercase tracking-wider">
-                Minutos
-              </span>
-            </div>
-
-            <div className="bg-teal-50/90 rounded-2xl p-2 border border-teal-200/80 shadow-2xs">
-              <span className="block fluid-countdown-num font-black text-orange-600 font-mono">
-                {String(timeLeft.seconds).padStart(2, '0')}
-              </span>
-              <span className="text-[10px] text-teal-900 font-black uppercase tracking-wider">
-                Segundos
-              </span>
+            {/* Crisp High-Contrast Countdown Bar on Pure White */}
+            <div
+              aria-label="Cuenta atrás hasta el sábado 17 de julio de 2027"
+              className="bg-white rounded-2xl border-2 border-[#0c2944]/15 px-3 py-3.5 shadow-md max-w-md mx-auto"
+            >
+              <dl className="grid grid-cols-4 divide-x divide-[#0c2944]/15 text-center">
+                <div className="px-1">
+                  <dd className="fluid-countdown font-extrabold text-[#0c2944]">
+                    {timeLeft.days}
+                  </dd>
+                  <dt className="text-xs font-bold text-[#143d61] mt-0.5">Días</dt>
+                </div>
+                <div className="px-1">
+                  <dd className="fluid-countdown font-extrabold text-[#0c2944]">
+                    {String(timeLeft.hours).padStart(2, '0')}
+                  </dd>
+                  <dt className="text-xs font-bold text-[#143d61] mt-0.5">Horas</dt>
+                </div>
+                <div className="px-1">
+                  <dd className="fluid-countdown font-extrabold text-[#0c2944]">
+                    {String(timeLeft.minutes).padStart(2, '0')}
+                  </dd>
+                  <dt className="text-xs font-bold text-[#143d61] mt-0.5">Min</dt>
+                </div>
+                <div className="px-1">
+                  <dd className="fluid-countdown font-extrabold text-[#0c2944]">
+                    {String(timeLeft.seconds).padStart(2, '0')}
+                  </dd>
+                  <dt className="text-xs font-bold text-[#143d61] mt-0.5">Seg</dt>
+                </div>
+              </dl>
             </div>
           </div>
-        </div>
 
-        {/* Action Buttons */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5 pt-1">
-          <button
-            type="button"
-            onClick={() => onNavigate('confirmacion')}
-            className="w-full sm:w-auto px-6 py-3.5 rounded-full bg-gradient-to-r from-orange-500 via-amber-500 to-rose-500 hover:from-orange-400 hover:via-amber-400 hover:to-rose-400 text-slate-950 font-black text-sm shadow-xl shadow-orange-500/30 flex items-center justify-center gap-2 cursor-pointer transition-all duration-200 active:scale-95 hover:-translate-y-0.5"
-          >
-            <CheckCircle className="w-4 h-4 text-slate-950" aria-hidden="true" />
-            <span>Confirmar Asistencia</span>
-          </button>
+          {/* Artisanal Invitation Letter Column matching the physical card */}
+          <div className="lg:col-span-6 lg:order-1 space-y-5">
+            <div className="relative bg-white/95 rounded-3xl p-2 shadow-lg border border-[#0c2944]/15">
+              <div className="relative watercolor-sheet-wash rounded-2xl border border-[#0c2944]/12 px-7 py-9 sm:px-10 sm:py-10 text-center overflow-hidden">
+                {/* Continuous gap-free hand-sketched ink & sage botanical marine wreath */}
+                <InvitationBotanicalFrame edges="all" />
 
-          <button
-            type="button"
-            onClick={handleDownloadCalendar}
-            className="w-full sm:w-auto px-4 py-3.5 rounded-full bg-white/90 hover:bg-white border-2 border-teal-500/60 text-[#022842] font-black text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer transition-all duration-200 active:scale-95 hover:-translate-y-0.5 shadow-md"
-          >
-            <Download className="w-4 h-4 text-teal-700" aria-hidden="true" />
-            <span>Guardar en Calendario (.ics)</span>
-          </button>
-        </div>
+                <div className="relative z-10 space-y-4 py-1">
+                  <p className="font-serif text-base sm:text-lg text-[#0c2944] leading-relaxed font-medium">
+                    Hay momentos en la <strong className="font-bold">vida</strong> que son muy
+                    especiales por sí mismos, pero al compartirlos con personas tan especiales como
+                    tú, se convierten en momentos imposibles de olvidar.
+                  </p>
 
-        {/* Scroll Submersion Indicator */}
-        <div className="pt-2">
-          <button
-            type="button"
-            onClick={() => onNavigate('cronograma')}
-            className="inline-flex flex-col items-center text-xs text-teal-950 hover:text-orange-600 transition-colors cursor-pointer group"
-            aria-label="Ver los detalles de la boda"
-          >
-            <div className="flex items-center gap-1.5 mb-1 font-bold text-teal-950">
-              <Sparkles className="w-3.5 h-3.5 text-orange-600" aria-hidden="true" />
-              <span>Ver detalles de la boda</span>
+                  <p className="font-serif text-base sm:text-lg text-[#0c2944] leading-relaxed font-medium">
+                    Te queremos invitar a una{' '}
+                    <strong className="font-bold">inolvidable fiesta</strong> entre dos familias
+                    donde sabemos que vamos a disfrutar al máximo.
+                  </p>
+
+                  <div className="pt-1 space-y-1">
+                    <h1 id="hero-heading" className="fluid-script-title text-[#0c2944]">
+                      Nos casamos
+                    </h1>
+                    <p className="font-script text-3xl sm:text-4xl font-bold text-[#143d61]">
+                      {WEDDING_INFO.couple.fullName}
+                    </p>
+                  </div>
+
+                  <InkMarineDivider className="w-48 h-7 mx-auto" variant="light" />
+                </div>
+              </div>
             </div>
-            <ArrowDown className="w-4 h-4 text-orange-600 group-hover:translate-y-1 transition-transform" aria-hidden="true" />
-          </button>
+
+            {/* Ultra-Scannable Key Facts Strip on Pure Solid White */}
+            <ul className="space-y-2.5 text-left bg-white rounded-2xl border-2 border-[#0c2944]/15 p-4 shadow-sm">
+              <li className="flex items-center gap-3 text-sm sm:text-base font-bold text-[#0c2944]">
+                <Calendar className="w-5 h-5 text-[#1a4d75] shrink-0" aria-hidden="true" />
+                <span>Sábado 17 de julio de 2027</span>
+              </li>
+              <li className="flex items-center gap-3 text-sm sm:text-base font-bold text-[#0c2944]">
+                <Clock className="w-5 h-5 text-[#1a4d75] shrink-0" aria-hidden="true" />
+                <span>20:30 h en punto con la puesta de sol</span>
+              </li>
+              <li className="flex items-center gap-3 text-sm sm:text-base font-bold text-[#0c2944]">
+                <MapPin className="w-5 h-5 text-[#1a4d75] shrink-0" aria-hidden="true" />
+                <span>{WEDDING_INFO.couple.venueShort}, Puerto de Mazarrón</span>
+              </li>
+            </ul>
+
+            {accessType === 'family' && (
+              <div className="text-left bg-[#0c2944] text-white rounded-2xl px-4 py-3.5 space-y-0.5 shadow-sm">
+                <p className="text-xs sm:text-sm font-bold text-[#f2cfa8]">
+                  Invitación familiar incluida
+                </p>
+                <p className="text-sm sm:text-base font-semibold text-white">
+                  Cena familiar el viernes 16 a las 20:30 h en el Faro de Mazarrón.
+                </p>
+              </div>
+            )}
+
+            {/* Mobile-First Primary Actions (48px+ targets, zero arrows) */}
+            <div className="flex flex-col sm:flex-row gap-3 pt-1">
+              <button
+                type="button"
+                onClick={() => onNavigate('confirmacion')}
+                className="w-full sm:w-auto min-h-[48px] px-7 py-3.5 rounded-xl bg-[#0c2944] hover:bg-[#154269] text-white font-bold text-base cursor-pointer transition-colors shadow-sm"
+              >
+                Confirmar asistencia
+              </button>
+
+              <button
+                type="button"
+                onClick={handleDownloadCalendar}
+                className="w-full sm:w-auto min-h-[48px] px-7 py-3.5 rounded-xl bg-white hover:bg-[#e8f4fc] text-[#0c2944] border-2 border-[#0c2944] font-bold text-base cursor-pointer transition-colors"
+              >
+                Guardar en calendario
+              </button>
+            </div>
+          </div>
         </div>
       </div>
-
-      {/* WaveDivider: Smooth Mediterranean SVG wave pattern connecting Hero with underwater content */}
-      <div className="w-full absolute bottom-0 inset-x-0 z-20">
-        <WaveDivider fillColor="rgba(8, 51, 88, 0.25)" ambientColor="rgba(34, 211, 238, 0.35)" />
-      </div>
-    </div>
+    </section>
   );
 }
